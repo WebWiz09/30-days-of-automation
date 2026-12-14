@@ -1,8 +1,8 @@
 # 🔧 30 Days of Automation
 
-> Building one automation every single day for 30 days and shipping it publicly.
+> Building 30 practical automations and AI workflows and shipping every single one publicly.
 
-**Challenge started:** March 25, 2025  
+**Started:** March 2026 · **Resumed & Pushing to Finish:** December 2026  
 **Tools:** Zapier · Make · n8n · Python  
 **Posted on:** [Bluesky](https://bsky.app) · [Substack](#) · [LinkedIn](#)
 
@@ -10,12 +10,12 @@
 
 ## 🗓️ The Plan
 
-| Week | Tool | Focus |
-|------|------|-------|
-| Week 1 (Days 1–7) | Zapier | Fundamentals — triggers, actions, filters |
-| Week 2 (Days 8–14) | Make | Rebuild + go deeper — routers, iterators |
-| Week 3 (Days 15–21) | n8n | Self-hosted power — Python nodes, webhooks |
-| Week 4 (Days 22–30) | Best tool for the job | High-value AI agents |
+| Phase | Tool | Focus |
+|-------|------|-------|
+| Days 1–7 | Zapier & n8n | Core workflows — triggers, actions, filters, and webhooks |
+| Days 8–14 | Make | Multi-step logic — routers, iterators, and data cleanup |
+| Days 15–21 | n8n + Python | Custom scripts, APIs, and self-hosted workflows |
+| Days 22–30 | Best tool for the job | End-to-end AI research and business agents |
 
 ---
 
@@ -24,7 +24,7 @@
 | Day | Build | Tool | Difficulty |
 |-----|-------|------|------------|
 | [Day 01](./day-01/) | Google Form → Thank You Email | Zapier | ⭐ |
-| Day 02 | Coming soon... | — | — |
+| [Day 02](./day-02/) | GEN Country Research & Report Agent (Web Search → Google Docs) | n8n + Gemini + Tavily | ⭐⭐⭐ |
 | Day 03 | Coming soon... | — | — |
 | Day 04 | Coming soon... | — | — |
 | Day 05 | Coming soon... | — | — |
@@ -53,7 +53,6 @@
 | Day 28 | Coming soon... | — | — |
 | Day 29 | Coming soon... | — | — |
 | Day 30 | Coming soon... | — | — |
-
 
 ---
 
