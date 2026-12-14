@@ -14,6 +14,6 @@ An n8n AI workflow that researches everything the Global Entrepreneurship Networ
 - [GEN Country 2 Research Report (3 Pages)](https://docs.google.com/document/d/1qlH6I5DnM4L7OPK4Dc9-1Z62QFEssfP_PdK0qAVh5eo/edit?usp=sharing)
 
 ## How to Run It Yourself
-1. Download `workflow.json` from this folder.
+1. Download `agent.json` from this folder.
 2. Open n8n → create a new workflow → click **`...` → Import from File**.
 3. Connect your **Gemini**, **Tavily**, and **Google Docs** accounts and open the chat panel.
