@@ -2,7 +2,7 @@
 
 An n8n AI workflow that researches everything the Global Entrepreneurship Network (GEN) has done in any country and automatically saves a cited report to Google Docs.
 
-![n8n Workflow](./agent workflow.png)
+![n8n Workflow](./workflow.png)
 
 ## What It Does
 1. **Takes a Country Name:** You type any country (e.g., *Nigeria*) into the n8n chat window.
