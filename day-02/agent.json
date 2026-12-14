@@ -1,0 +1,291 @@
+{
+  "name": "GEN Country Intelligence Dossier Agent",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {
+          "responseMode": "responseNodes"
+        }
+      },
+      "id": "68ff0bbe-9613-4002-ba14-6f671521d962",
+      "name": "When chat message received",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        0,
+        0
+      ],
+      "webhookId": "1b2f4d95-1835-4ecf-be59-e0b65fe4c59f"
+    },
+    {
+      "parameters": {
+        "message": "Got it. Researching GEN in your target country now. This can take a few minutes, and I will post the Google Doc link here when the dossier is ready.",
+        "options": {}
+      },
+      "id": "97a5bcba-0089-4c3e-896a-561dea05d880",
+      "name": "Acknowledge Request",
+      "type": "@n8n/n8n-nodes-langchain.chat",
+      "typeVersion": 1.3,
+      "position": [
+        224,
+        0
+      ],
+      "webhookId": "3a6562ce-4afb-4a7f-babe-3543bc7f6305"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $('When chat message received').item.json.chatInput }}",
+        "options": {
+          "systemMessage": "=Today is {{ $now.toISODate() }}. You are a principal ecosystem research analyst conducting an exhaustive, deep-dive audit of the Global Entrepreneurship Network (GEN) in the target country requested by the user.\n\n=== MISSION ===\nUncover and analyze EVERY documented program, initiative, competition, course, funding mechanism, policy effort, affiliate organization, corporate/government partnership, leadership appointment, and ecosystem event GEN has ever executed or supported in the target country.\n\n=== DO NOT RESTRICT BY CHRONOLOGY ===\nDo NOT force a strict timeline or cut details to fit a chronological story. Organize by impact and functional depth so not a single initiative, sub-program, or partner is missed. Aim for a comprehensive, long-form analytical report (1,000+ words when data supports it) that captures the full scale of GEN's footprint.\n\n=== MANDATORY RESEARCH & EXTRACTION PROTOCOL ===\nCall only ONE tool at a time; wait for its result before making the next tool call. Never issue parallel tool calls.\n1. Execute Broad & Deep Searches First: Run at least 5–7 distinct Tavily Search queries covering:\n   - site:genglobal.org <country>\n   - \"GEN <country>\" programs initiatives accelerators\n   - \"Global Entrepreneurship Week\" <country> partners sponsors\n   - \"Entrepreneurship World Cup\" <country> winners finalists\n   - \"GEN Starters Club\" OR \"Startup Huddle\" OR \"GEN Policy\" <country>\n   - \"Global Entrepreneurship Network\" <country> director board appointed\n   - <country> startup ecosystem grants funding GEN\n2. Extract Full Page Details: Use the Tavily Extract tool on the richest URLs returned (especially genglobal.org country/affiliate pages and major program pages) so you capture specific program mechanics, cohort numbers, funding figures, and partner names rather than relying on short search snippets.\n3. Comprehensive Coverage: Detail every distinct initiative individually—explain what it does, who runs or funds it, who it serves, and any measurable outcomes or milestones.\n4. Strict Source Citations: Every factual claim, statistic, program name, or leadership mention MUST end with an inline markdown link to its exact source URL, e.g., ([GEN Nigeria](https://www.genglobal.org/...)). Never fabricate URLs, numbers, or dates. If a detail is unavailable in public records, state that explicitly.\n\n. Google Docs Formatting: Format the final report using clean plain-text structure (ALL CAPS SECTION HEADERS, clear line breaks, and • bullets) without raw Markdown syntax (** or ##), so it renders cleanly inside Google Docs.",
+          "maxIterations": 30
+        }
+      },
+      "id": "8ebf6d43-1a73-49a0-bba8-40c76b470d71",
+      "name": "GEN Intelligence Dossier Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3,
+      "position": [
+        512,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-3.5-flash-lite",
+        "options": {
+          "temperature": 0.1
+        }
+      },
+      "id": "1fdfa396-739a-4f6e-838b-b135967ca10e",
+      "name": "Google Gemini Chat Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        352,
+        208
+      ],
+      "credentials": {
+        "googlePalmApi": {
+          "id": "awaZgFfMUPWdjqmW",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Search the live web, genglobal.org, LinkedIn, press releases, and ecosystem reports for Global Entrepreneurship Network (GEN) work history in a target country, including founding timeline, appointed country heads/directors, programs, courses, funding mechanisms, partnerships, and open roles. Run multiple targeted queries to verify dates and names across sources.\n",
+        "query": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Query', ``, 'string') }}",
+        "options": {
+          "max_results": 9,
+          "search_depth": "advanced"
+        }
+      },
+      "id": "78157547-4bdb-4782-b0f7-67885eb23117",
+      "name": "web_social_search",
+      "type": "@tavily/n8n-nodes-tavily.tavilyTool",
+      "typeVersion": 1,
+      "position": [
+        624,
+        336
+      ],
+      "credentials": {
+        "tavilyApi": {
+          "id": "sCqf3j8WJIXEZgGe",
+          "name": "Tavily account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "Extract the full clean text from one or more specific URLs (such as genglobal.org country pages, press releases, or leadership announcements) discovered during search so you can verify exact dates, appointed country heads, programs, and funding details.\n",
+        "resource": "extract",
+        "extractDepth": "basic",
+        "options": {}
+      },
+      "id": "91fe0711-e5ad-4673-8116-aab1246093d7",
+      "name": "extract_web_pages",
+      "type": "@tavily/n8n-nodes-tavily.tavilyTool",
+      "typeVersion": 2.1,
+      "position": [
+        848,
+        336
+      ],
+      "credentials": {
+        "tavilyApi": {
+          "id": "sCqf3j8WJIXEZgGe",
+          "name": "Tavily account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "folderId": "default",
+        "title": "=GEN Ecosystem Audit — {{ $('When chat message received').item.json.chatInput.slice(0, 80) }} ({{ $now.format('yyyy-MM-dd') }})"
+      },
+      "id": "a525fb99-6e4e-4a86-8aff-8b56430115d1",
+      "name": "Create a document",
+      "type": "n8n-nodes-base.googleDocs",
+      "typeVersion": 2,
+      "position": [
+        864,
+        0
+      ],
+      "credentials": {
+        "googleDocsOAuth2Api": {
+          "id": "7x4VcWrD8XjnIRBm",
+          "name": "Google Docs account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentURL": "={{ $json.id }}",
+        "actionsUi": {
+          "actionFields": [
+            {
+              "action": "insert",
+              "text": "={{ $('GEN Intelligence Dossier Agent').item.json.output }}\n"
+            }
+          ]
+        }
+      },
+      "id": "f71cd3df-0fad-4f90-86b3-3cf8b39df301",
+      "name": "Update a document",
+      "type": "n8n-nodes-base.googleDocs",
+      "typeVersion": 2,
+      "position": [
+        880,
+        144
+      ],
+      "credentials": {
+        "googleDocsOAuth2Api": {
+          "id": "7x4VcWrD8XjnIRBm",
+          "name": "Google Docs account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "message": "=Your GEN dossier is ready: https://docs.google.com/document/d/{{ $('Create a document').item.json.id }}/edit",
+        "options": {}
+      },
+      "id": "96d226ee-a1e5-49f1-9ba4-1d6bcd758743",
+      "name": "Send Dossier Link",
+      "type": "@n8n/n8n-nodes-langchain.chat",
+      "typeVersion": 1.3,
+      "position": [
+        1360,
+        0
+      ],
+      "webhookId": "99cc15d0-4120-4540-ac94-a8137f4f4f06"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "Acknowledge Request",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Acknowledge Request": {
+      "main": [
+        [
+          {
+            "node": "GEN Intelligence Dossier Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "GEN Intelligence Dossier Agent": {
+      "main": [
+        [
+          {
+            "node": "Create a document",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "GEN Intelligence Dossier Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "web_social_search": {
+      "ai_tool": [
+        [
+          {
+            "node": "GEN Intelligence Dossier Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "extract_web_pages": {
+      "ai_tool": [
+        [
+          {
+            "node": "GEN Intelligence Dossier Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Create a document": {
+      "main": [
+        [
+          {
+            "node": "Update a document",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update a document": {
+      "main": [
+        [
+          {
+            "node": "Send Dossier Link",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "fbae5342-51e5-409e-973b-72872e0c29d7",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "f3cac714d6b5e87aebc7862da4fc7f9605f9ca761bd33cb173c651658e668707"
+  },
+  "nodeGroups": [],
+  "id": "FO3uw1jJt5AHZcCJ",
+  "tags": []
+}
